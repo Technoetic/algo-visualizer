@@ -1,0 +1,357 @@
+/* =============================================================
+   bubble.css — 버블정렬 섹션 전용 스타일
+   UTF-8 | LF
+   수정 이력:
+   - r2: 시각화 영역 대폭 확대 (flex:1로 남은 공간 채움)
+         입력패널 섹션 헤더 우측 배치 (Step 040 FAIL 반영)
+   ============================================================= */
+
+/* ─────────────────────────────────────────────
+   1. 버블정렬 캔버스 (viz-canvas)
+      flex:1 → 섹션에서 남은 공간 모두 차지
+   ───────────────────────────────────────────── */
+.bubble-section .viz-canvas {
+	flex: 1;
+	min-height: 280px;
+	width: 100%;
+	background-color: var(--bg-card);
+	border: 1px solid var(--border-color);
+	border-radius: var(--radius-md);
+	box-shadow: var(--shadow-md);
+	display: block;
+}
+
+/* ─────────────────────────────────────────────
+   2. 입력 패널 (배열 크기 슬라이더 + 생성 버튼)
+   ───────────────────────────────────────────── */
+.bubble-section .input-panel {
+	display: flex;
+	align-items: center;
+	gap: var(--spacing-md);
+	flex-wrap: wrap;
+}
+
+.bubble-section .input-panel .size-label {
+	display: flex;
+	align-items: center;
+	gap: var(--spacing-sm);
+	font-size: var(--font-size-sm);
+	color: var(--text-secondary);
+	white-space: nowrap;
+}
+
+.bubble-section .input-panel input[type="range"] {
+	width: 120px;
+	padding: 0;
+	border: none;
+	background: transparent;
+	cursor: pointer;
+}
+
+.bubble-section .reset-btn {
+	padding: var(--spacing-xs) var(--spacing-md);
+	background-color: var(--bg-panel);
+	color: var(--text-primary);
+	border: 1px solid var(--border-color);
+	border-radius: var(--radius-full);
+	font-size: var(--font-size-sm);
+	font-weight: 600;
+	cursor: pointer;
+	white-space: nowrap;
+	transition:
+		background-color var(--transition-fast),
+		border-color var(--transition-fast),
+		transform var(--transition-fast);
+}
+
+.bubble-section .reset-btn:hover {
+	background-color: var(--color-default);
+	border-color: var(--color-default);
+	color: #fff;
+	transform: translateY(-1px);
+}
+
+/* ─────────────────────────────────────────────
+   3. 컨트롤 버튼
+   ───────────────────────────────────────────── */
+.control-buttons {
+	display: flex;
+	align-items: center;
+	gap: var(--spacing-sm);
+}
+
+.control-buttons button {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 40px;
+	height: 40px;
+	padding: 0 var(--spacing-md);
+	background-color: var(--bg-panel);
+	color: var(--text-primary);
+	border: 1px solid var(--border-color);
+	border-radius: var(--radius-full);
+	font-size: var(--font-size-sm);
+	font-weight: 600;
+	cursor: pointer;
+	white-space: nowrap;
+	transition:
+		background-color var(--transition-fast),
+		border-color var(--transition-fast),
+		transform var(--transition-fast),
+		box-shadow var(--transition-fast);
+}
+
+.control-buttons button:hover {
+	background-color: var(--color-default);
+	border-color: var(--color-default);
+	color: #fff;
+	box-shadow: var(--shadow-glow-blue);
+	transform: translateY(-1px);
+}
+
+.control-buttons button:active {
+	transform: translateY(0);
+	box-shadow: none;
+}
+
+.control-buttons button:disabled {
+	opacity: 0.35;
+	cursor: not-allowed;
+	transform: none;
+	box-shadow: none;
+}
+
+/* ─────────────────────────────────────────────
+   4. 재생 버튼 (강조)
+   ───────────────────────────────────────────── */
+.play-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 48px;
+	height: 48px;
+	padding: 0 var(--spacing-lg);
+	background-color: var(--color-default);
+	color: #fff;
+	border: none;
+	border-radius: var(--radius-full);
+	font-size: var(--font-size-base);
+	font-weight: 700;
+	cursor: pointer;
+	box-shadow: var(--shadow-glow-blue);
+	transition:
+		background-color var(--transition-fast),
+		transform var(--transition-fast),
+		box-shadow var(--transition-fast);
+}
+
+.play-btn:hover {
+	background-color: #5aa3e8;
+	box-shadow: 0 0 20px rgb(74 144 217 / 60%);
+	transform: translateY(-2px) scale(1.05);
+}
+
+.play-btn:active {
+	transform: translateY(0) scale(0.98);
+}
+
+.play-btn.paused {
+	background-color: var(--color-comparing);
+	box-shadow: var(--shadow-glow-orange);
+}
+
+.play-btn.paused:hover {
+	background-color: #ffa020;
+	box-shadow: 0 0 20px rgb(255 140 0 / 60%);
+}
+
+.play-btn:disabled {
+	opacity: 0.35;
+	cursor: not-allowed;
+	transform: none;
+	box-shadow: none;
+}
+
+/* ─────────────────────────────────────────────
+   5. 속도 슬라이더
+   ───────────────────────────────────────────── */
+.speed-control {
+	display: flex;
+	align-items: center;
+	gap: var(--spacing-sm);
+}
+
+.speed-label {
+	display: flex;
+	align-items: center;
+	gap: var(--spacing-sm);
+	font-size: var(--font-size-sm);
+	color: var(--text-secondary);
+	white-space: nowrap;
+}
+
+/* P2: 배속 표기 스타일 */
+.speed-value {
+	font-size: var(--font-size-sm);
+	font-weight: 700;
+	color: #6ba3e5;
+	min-width: 36px;
+	text-align: right;
+	font-variant-numeric: tabular-nums;
+}
+
+.speed-slider {
+	appearance: none;
+	width: 120px;
+	height: 6px;
+	background: var(--bg-panel);
+	border: 1px solid var(--border-color);
+	border-radius: var(--radius-full);
+	outline: none;
+	cursor: pointer;
+	padding: 0;
+	transition: background var(--transition-fast);
+}
+
+.speed-slider::-webkit-slider-thumb {
+	appearance: none;
+	width: 18px;
+	height: 18px;
+	background-color: var(--color-default);
+	border-radius: 50%;
+	cursor: pointer;
+	box-shadow: 0 0 6px rgb(74 144 217 / 50%);
+	transition:
+		background-color var(--transition-fast),
+		transform var(--transition-fast);
+}
+
+.speed-slider::-webkit-slider-thumb:hover {
+	background-color: #5aa3e8;
+	transform: scale(1.2);
+}
+
+.speed-slider::-moz-range-thumb {
+	width: 18px;
+	height: 18px;
+	background-color: var(--color-default);
+	border: none;
+	border-radius: 50%;
+	cursor: pointer;
+	box-shadow: 0 0 6px rgb(74 144 217 / 50%);
+}
+
+/* ─────────────────────────────────────────────
+   6. 스텝 카운터
+   ───────────────────────────────────────────── */
+.step-info {
+	font-size: var(--font-size-sm);
+	color: var(--text-secondary);
+	min-width: 60px;
+	text-align: center;
+	font-variant-numeric: tabular-nums;
+}
+
+/* ─────────────────────────────────────────────
+   7. 설명 패널 (버블정렬 전용 오버라이드)
+   ───────────────────────────────────────────── */
+.bubble-section .description-panel .step-info {
+	color: var(--color-default);
+}
+
+.bubble-section .description-panel .stat-item span {
+	color: var(--color-comparing);
+	font-weight: 700;
+}
+
+/* ─────────────────────────────────────────────
+   8. 애니메이션 키프레임
+   ───────────────────────────────────────────── */
+@keyframes bar-pulse {
+	0% {
+		opacity: 1;
+	}
+
+	50% {
+		opacity: 0.7;
+	}
+
+	100% {
+		opacity: 1;
+	}
+}
+
+@keyframes bar-flash {
+	0% {
+		filter: brightness(1.3);
+	}
+
+	50% {
+		filter: brightness(0.8);
+	}
+
+	100% {
+		filter: brightness(1);
+	}
+}
+
+/* ─────────────────────────────────────────────
+   9. 반응형 — 데스크톱 (≥1024px)
+   ───────────────────────────────────────────── */
+@media (width >= 1024px) {
+	.bubble-section .viz-canvas {
+		min-height: 360px;
+	}
+
+	.speed-slider {
+		width: 160px;
+	}
+}
+
+/* ─────────────────────────────────────────────
+   10. 반응형 — 태블릿 (768px ~ 1023px)
+   ───────────────────────────────────────────── */
+@media (width >= 768px) and (width <= 1023px) {
+	.bubble-section .viz-canvas {
+		min-height: 280px;
+	}
+
+	.speed-slider {
+		width: 100px;
+	}
+}
+
+/* ─────────────────────────────────────────────
+   11. 반응형 — 모바일 (<768px)
+   ───────────────────────────────────────────── */
+@media (width <= 767px) {
+	.bubble-section .viz-canvas {
+		min-height: 200px;
+	}
+
+	.bubble-section .input-panel {
+		gap: var(--spacing-sm);
+		flex-wrap: wrap;
+	}
+
+	.bubble-section .input-panel input[type="range"] {
+		width: 80px;
+	}
+
+	.control-buttons button {
+		min-width: 36px;
+		height: 36px;
+		padding: 0 var(--spacing-sm);
+		font-size: var(--font-size-xs);
+	}
+
+	.play-btn {
+		min-width: 44px;
+		height: 44px;
+	}
+
+	.speed-slider {
+		width: 80px;
+	}
+}
