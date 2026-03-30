@@ -32,11 +32,11 @@ export class BinarySearchBarVisualizer extends Visualizer {
 			this.ctx.fillStyle = color;
 			this.roundRect(x, y, barWidth, barHeight, CANVAS.BAR_RADIUS);
 
-			// 값 라벨
+			// 값 라벨 — 막대 안 상단에 표시
 			this.ctx.fillStyle = "#e2e8f0";
 			this.ctx.font = `bold ${Math.min(CANVAS.FONT_SIZE, barWidth - 2)}px ${CANVAS.FONT_FAMILY}`;
 			this.ctx.textAlign = "center";
-			this.ctx.fillText(val, x + barWidth / 2, y - 4);
+			this.ctx.fillText(val, x + barWidth / 2, y + 16);
 		});
 
 		// L/M/R 포인터 레이블 — 막대 위에 덮어 그리기
